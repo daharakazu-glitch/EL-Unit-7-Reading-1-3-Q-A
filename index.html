@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Q&A (Slide)</title>
+    <!-- Tailwind CSSを読み込みます -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Interフォントを読み込みます */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* detailsタグの[open]属性に基づいてスタイルを変更します */
+        details[open] > summary {
+            background-color: #f9fafb; /* bg-gray-50 */
+        }
+
+        /* デフォルトのマーカー（▼）を非表示にします */
+        summary {
+            list-style: none;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* カスタムマーカー（+）のスタイル */
+        .marker {
+            transition: transform 0.2s ease-in-out;
+        }
+
+        /* detailsタグが開いている（[open]）時のマーカー（+）のスタイル */
+        details[open] .marker {
+            transform: rotate(45deg);
+        }
+
+        /* スライドのデフォルトスタイル（非表示） */
+        .slide {
+            display: none;
+        }
+        
+        /* アクティブなスライドのスタイル（表示） */
+        .slide.active {
+            display: block;
+            /* フェードインのアニメーション */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ナビゲーションボタンの無効化スタイル */
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background-color: #9ca3af; /* bg-gray-400 */
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 flex items-center justify-center">
+
+    <!-- メインコンテンツのコンテナ -->
+    <!-- 最大幅を広げます -->
+    <div class="max-w-4xl w-full mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
+        
+        <!-- ヘッダー部分 -->
+        <header class="p-6 md:p-8 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+            <!-- ヘッダータイトルを大きくします -->
+            <h1 class="text-3xl md:text-4xl font-bold">Reading 1-3 Q&A</h1>
+            <!-- ヘッダー説明文を大きくします -->
+            <p class="mt-2 text-lg text-blue-100">Click on a question to reveal the answer. Use the buttons below to navigate.</p>
+        </header>
+
+        <!-- Q&Aスライドショーコンテナ -->
+        <!-- 高さを増やし、中央揃えにします -->
+        <div class="p-6 md:p-8 min-h-[400px] flex items-center">
+            
+            <!-- スライド 1 (Paragraph 1) -->
+            <div class="slide w-full">
+                <details class="group rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-md">
+                    <!-- 質問のフォントサイズとパディングを増やします -->
+                    <summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer rounded-lg">
+                        <span class="font-semibold text-gray-800 text-2xl md:text-4xl">Q: When did Jennifer Lue first visit Yakushima?</span>
+                        <span class="marker text-gray-500 text-3xl md:text-4xl font-semibold transition-transform duration-200 group-open:rotate-45 group-open:text-blue-500">+</span>
+                    </summary>
+                    <!-- 回答のフォントサイズとパディングを増やします -->
+                    <div class="p-5 md:p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                        <p class="text-gray-700 text-2xl md:text-4xl"><span class="font-semibold text-blue-600">A:</span> She first visited Yakushima in 2010.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- スライド 2 (Paragraph 2) -->
+            <div class="slide w-full">
+                <details class="group rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-md">
+                    <!-- 質問のフォントサイズとパディングを増やします -->
+                    <summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer rounded-lg">
+                        <span class="font-semibold text-gray-800 text-2xl md:text-4xl">Q: What is Jenny's job on Yakushima?</span>
+                        <span class="marker text-gray-500 text-3xl md:text-4xl font-semibold transition-transform duration-200 group-open:rotate-45 group-open:text-blue-500">+</span>
+                    </summary>
+                    <!-- 回答のフォントサイズとパディングを増やします -->
+                    <div class="p-5 md:p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                        <p class="text-gray-700 text-2xl md:text-4xl"><span class="font-semibold text-blue-600">A:</span> She works as a mountain guide.</p>
+                    </div>
+                </details>
+            </div>
+            
+            <!-- スライド 3 (Paragraph 3) -->
+            <div class="slide w-full">
+                <details class="group rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-md">
+                    <!-- 質問のフォントサイズとパディングを増やします -->
+                    <summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer rounded-lg">
+                        <span class="font-semibold text-gray-800 text-2xl md:text-4xl">Q: What does Jenny advise visitors to do if they meet an animal?</span>
+                        <span class="marker text-gray-500 text-3xl md:text-4xl font-semibold transition-transform duration-200 group-open:rotate-45 group-open:text-blue-500">+</span>
+                    </summary>
+                    <!-- 回答のフォントサイズとパディングを増やします -->
+                    <div class="p-5 md:p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                        <p class="text-gray-700 text-2xl md:text-4xl"><span class="font-semibold text-blue-600">A:</span> She advises them to slow down and wait.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- スライド 4 (Paragraph 4) -->
+            <div class="slide w-full">
+                <details class="group rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-md">
+                    <!-- 質問のフォントサイズとパディングを増やします -->
+                    <summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer rounded-lg">
+                        <span class="font-semibold text-gray-800 text-2xl md:text-4xl">Q: What did Jenny study at university?</span>
+                        <span class="marker text-gray-500 text-3xl md:text-4xl font-semibold transition-transform duration-200 group-open:rotate-45 group-open:text-blue-500">+</span>
+                    </summary>
+                    <!-- 回答のフォントサイズとパディングを増やします -->
+                    <div class="p-5 md:p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                        <p class="text-gray-700 text-2xl md:text-4xl"><span class="font-semibold text-blue-600">A:</span> She graduated with a degree in physics.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- スライド 5 (Paragraph 5) -->
+            <div class="slide w-full">
+                <details class="group rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-md">
+                    <!-- 質問のフォントサイズとパディングを増やします -->
+                    <summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer rounded-lg">
+                        <span class="font-semibold text-gray-800 text-2xl md:text-4xl">Q: What was Jenny thinking about before she visited Yakushima?</span>
+                        <span class="marker text-gray-500 text-3xl md:text-4xl font-semibold transition-transform duration-200 group-open:rotate-45 group-open:text-blue-500">+</span>
+                    </summary>
+                    <!-- 回答のフォントサイズとパディングを増やします -->
+                    <div class="p-5 md:p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                        <p class="text-gray-700 text-2xl md:text-4xl"><span class="font-semibold text-blue-600">A:</span> She was thinking about leaving Japan.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- スライド 6 (Paragraphs 6 & 7) -->
+            <div class="slide w-full">
+                <details class="group rounded-lg border border-gray-200 transition-all duration-300 ease-in-out hover:shadow-md">
+                    <!-- 質問のフォントサイズとパディングを増やします -->
+                    <summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer rounded-lg">
+                        <span class="font-semibold text-gray-800 text-2xl md:text-4xl">Q: Why does Jenny still love Yakushima?</span>
+                        <span class="marker text-gray-500 text-3xl md:text-4xl font-semibold transition-transform duration-200 group-open:rotate-45 group-open:text-blue-500">+</span>
+                    </summary>
+                    <!-- 回答のフォントサイズとパディングを増やします -->
+                    <div class="p-5 md:p-6 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+                        <p class="text-gray-700 text-2xl md:text-4xl"><span class="font-semibold text-blue-600">A:</span> Because she thinks it's the best place to explore nature and culture and discover new things about herself.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- ナビゲーション -->
+        <footer class="flex justify-between items-center p-4 md:p-6 bg-gray-50 border-t border-gray-200">
+            <!-- ボタンのサイズと文字を大きくします -->
+            <button id="prevBtn" class="nav-button px-5 py-3 bg-blue-600 text-white rounded-lg font-semibold text-lg shadow-md hover:bg-blue-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                Previous
+            </button>
+            <!-- インジケーターの文字を大きくします -->
+            <span id="slideIndicator" class="font-semibold text-gray-700 text-lg"></span>
+            <!-- ボタンのサイズと文字を大きくします -->
+            <button id="nextBtn" class="nav-button px-5 py-3 bg-blue-600 text-white rounded-lg font-semibold text-lg shadow-md hover:bg-blue-700 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
+                Next
+            </button>
+        </footer>
+
+    </div>
+
+    <!-- スライドショーのJavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            let currentSlide = 0;
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideIndicator = document.getElementById('slideIndicator');
+
+            function showSlide(n) {
+                // すべてのスライドを非表示にし、アクティブクラスを削除
+                slides.forEach(slide => {
+                    slide.style.display = 'none';
+                    slide.classList.remove('active');
+                });
+
+                // 現在のスライドインデックスを更新
+                currentSlide = n;
+
+                // スライドインデックスが範囲外の場合の処理
+                //（このロジックはボタンのdisabled属性で制御するため、厳密には不要だが、念のため）
+                if (currentSlide >= totalSlides) {
+                    currentSlide = totalSlides - 1;
+                }
+                if (currentSlide < 0) {
+                    currentSlide = 0;
+                }
+
+                // 対象のスライドを表示し、アクティブクラスを追加
+                if (slides[currentSlide]) {
+                    slides[currentSlide].style.display = 'block';
+                    slides[currentSlide].classList.add('active');
+                }
+
+                // インジケーターを更新
+                slideIndicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+                // ボタンの有効/無効を制御
+                prevBtn.disabled = (currentSlide === 0);
+                nextBtn.disabled = (currentSlide === totalSlides - 1);
+            }
+
+            // 次へボタンのイベントリスナー
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    // 現在開いているdetailsを閉じる
+                    slides[currentSlide].querySelectorAll('details[open]').forEach(details => {
+                        details.removeAttribute('open');
+                    });
+                    showSlide(currentSlide + 1);
+                }
+            });
+
+            // 前へボタンのイベントリスナー
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    // 現在開いているdetailsを閉じる
+                    slides[currentSlide].querySelectorAll('details[open]').forEach(details => {
+                        details.removeAttribute('open');
+                    });
+                    showSlide(currentSlide - 1);
+                }
+            });
+
+            // 初期化：最初のスライドを表示
+            showSlide(0);
+        });
+    </script>
+
+</body>
+</html
